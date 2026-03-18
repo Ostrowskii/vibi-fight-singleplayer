@@ -241,27 +241,10 @@ def game_test_app_from_slots_items(ps1: U32, ps2: U32, ps3: U32, bs1: U32, bs2: 
   app_state{battle{}, lobby, _game_from_lobby(lobby)}
 
 def fight_app_init() -> AppState:
-  fight_app_from_slots(
-    Fight.default_setup_skill(0, 0),
-    Fight.default_setup_skill(0, 1),
-    Fight.default_setup_skill(0, 2),
-    Fight.default_setup_skill(0, 0),
-    Fight.default_setup_skill(0, 1),
-    Fight.default_setup_skill(0, 2)
-  )
+  game_test_app_init()
 
 def fight_app_from_slots(ps1: U32, ps2: U32, ps3: U32, bs1: U32, bs2: U32, bs3: U32) -> AppState:
-  player_loadout = _loadout_from_slots(ps1, ps2, ps3);
-  bot_loadout = _loadout_from_slots(bs1, bs2, bs3);
-  lobby = _lobby_from_loadouts(player_loadout, bot_loadout);
-  app_state{battle{}, lobby, _game_from_lobby(lobby)}
-
-def fight_render(app: AppState) -> HTML(FightEvent):
-  <div class="page">
-    <style>{text{css()}}</style>
-    <div {..._tick_attrs(_app_game(app))}></div>
-    {_render_match_screen(app, 1)}
-  </div>
+  game_test_app_from_slots_items(ps1, ps2, ps3, bs1, bs2, bs3, 0, 0, 0, 0, 0, 0)
 
 def _sanitize_skill_slot(skill: U32) -> U32:
   match skill:
